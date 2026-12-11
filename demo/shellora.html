@@ -1,1068 +1,1026 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shellora — Luxury Coconut Shell Craftsmanship</title>
-  <meta name="description" content="Shellora crafts timeless luxury products from sustainably harvested coconut shells. Handmade. Ethical. Extraordinary." />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            heading: ['Bodoni Moda', 'Georgia', 'serif'],
-            body: ['Jost', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            shell: {
-              50:  '#fdf8f0',
-              100: '#f9edd8',
-              200: '#f0d5a8',
-              300: '#e4b872',
-              400: '#d4923a',
-              500: '#b8741e',
-              600: '#9a5e16',
-              700: '#7a4910',
-              800: '#5e380d',
-              900: '#3d240a',
-            },
-            gold: {
-              300: '#fde68a',
-              400: '#fbbf24',
-              500: '#d97706',
-              600: '#b45309',
-              700: '#92400e',
-            },
-            obsidian: {
-              50:  '#f5f5f4',
-              100: '#e7e5e4',
-              200: '#d6d3d1',
-              300: '#a8a29e',
-              400: '#78716c',
-              500: '#57534e',
-              600: '#44403c',
-              700: '#292524',
-              800: '#1c1917',
-              900: '#0c0a09',
-              950: '#050302',
-            },
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'float-slow': 'float 9s ease-in-out infinite',
-            'shimmer': 'shimmer 2.5s linear infinite',
-            'fade-up': 'fadeUp 0.8s ease forwards',
-            'reveal': 'reveal 1s cubic-bezier(0.16,1,0.3,1) forwards',
-            'grain': 'grain 0.5s steps(1) infinite',
-          },
-          keyframes: {
-            float: {
-              '0%,100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '33%': { transform: 'translateY(-18px) rotate(1deg)' },
-              '66%': { transform: 'translateY(-9px) rotate(-1deg)' },
-            },
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
-            },
-            fadeUp: {
-              '0%': { opacity: '0', transform: 'translateY(30px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            reveal: {
-              '0%': { opacity: '0', transform: 'translateY(40px) scale(0.96)' },
-              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
-            },
-            grain: {
-              '0%,100%': { backgroundPosition: '0 0' },
-              '10%': { backgroundPosition: '-5% -10%' },
-              '20%': { backgroundPosition: '-15% 5%' },
-              '30%': { backgroundPosition: '7% -25%' },
-              '40%': { backgroundPosition: '20% -5%' },
-              '50%': { backgroundPosition: '-5% 15%' },
-              '60%': { backgroundPosition: '15% 35%' },
-              '70%': { backgroundPosition: '-5% 20%' },
-              '80%': { backgroundPosition: '5% -5%' },
-              '90%': { backgroundPosition: '-10% 10%' },
-            },
-          },
-          backdropBlur: { xs: '2px' },
-        },
-      },
-    }
-  </script>
-
-  <style>
-    /* ─── Base ─────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { font-size: 16px; }
-    body {
-      font-family: 'Jost', system-ui, sans-serif;
-      background-color: #0c0a09;
-      color: #e7e5e4;
-      overflow-x: hidden;
-    }
-
-    /* ─── Grain overlay ─────────────────────────────────────── */
-    .grain::before {
-      content: '';
-      position: fixed;
-      inset: -50%;
-      width: 200%; height: 200%;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.035;
-      pointer-events: none;
-      z-index: 9999;
-      animation: grain 0.4s steps(1) infinite;
-    }
-
-    /* ─── Scroll reveal ─────────────────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(40px) scale(0.97); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
-    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
-    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
-    .reveal-left.visible { opacity: 1; transform: translateX(0); }
-    .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
-    .reveal-right.visible { opacity: 1; transform: translateX(0); }
-    .stagger > * { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
-    .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
-    .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s; }
-    .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.2s; }
-    .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.3s; }
-    .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.4s; }
-    .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.5s; }
-
-    /* ─── Liquid glass card ─────────────────────────────────── */
-    .glass {
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(24px) saturate(1.5);
-      -webkit-backdrop-filter: blur(24px) saturate(1.5);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .glass-gold {
-      background: linear-gradient(135deg, rgba(161,98,7,0.15) 0%, rgba(217,119,6,0.08) 100%);
-      backdrop-filter: blur(20px) saturate(1.6);
-      -webkit-backdrop-filter: blur(20px) saturate(1.6);
-      border: 1px solid rgba(217,119,6,0.2);
-    }
-
-    /* ─── Gold shimmer text ─────────────────────────────────── */
-    .gold-text {
-      background: linear-gradient(90deg, #b8741e 0%, #d97706 25%, #fbbf24 50%, #d97706 75%, #b8741e 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-
-    /* ─── Orb glows ─────────────────────────────────────────── */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-    }
-
-    /* ─── Nav ───────────────────────────────────────────────── */
-    .nav-scrolled {
-      background: rgba(12,10,9,0.85) !important;
-      backdrop-filter: blur(20px) !important;
-      border-bottom: 1px solid rgba(161,98,7,0.15) !important;
-    }
-
-    /* ─── Product card hover ────────────────────────────────── */
-    .product-card { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease; }
-    .product-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(161,98,7,0.15); }
-    .product-card img { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
-    .product-card:hover img { transform: scale(1.07); }
-
-    /* ─── CTA button ────────────────────────────────────────── */
-    .btn-gold {
-      background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #92400e 100%);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.3s ease;
-    }
-    .btn-gold::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 20px 50px rgba(180,83,9,0.4), 0 0 0 1px rgba(251,191,36,0.3); }
-    .btn-gold:hover::before { opacity: 1; }
-    .btn-gold span { position: relative; z-index: 1; }
-    .btn-gold:active { transform: translateY(0) scale(0.98); }
-
-    /* ─── Divider line ──────────────────────────────────────── */
-    .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(217,119,6,0.5), transparent); }
-
-    /* ─── Parallax hero image ───────────────────────────────── */
-    #hero-img { will-change: transform; }
-
-    /* ─── Stats counter ─────────────────────────────────────── */
-    .counter { font-variant-numeric: tabular-nums; }
-
-    /* ─── Marquee ───────────────────────────────────────────── */
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 30s linear infinite;
-    }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ─── Reduced motion ────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      .reveal, .reveal-left, .reveal-right, .stagger > * { opacity: 1 !important; transform: none !important; }
-    }
-
-    /* ─── Custom scrollbar ──────────────────────────────────── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #0c0a09; }
-    ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 2px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shellora — Luxury Coconut Shell Artisanry</title>
+<meta name="description" content="Handcrafted coconut shell pieces forged by artisans. Sustainable luxury for the modern home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:    #060504;
+    --void:     #0c0a09;
+    --carbon:   #111010;
+    --smoke:    #1c1917;
+    --charcoal: #292524;
+    --dust:     #44403c;
+    --stone:    #78716c;
+    --sand:     #a8a29e;
+    --fog:      #d6d3d1;
+    --cream:    #fafaf9;
+    --gold-deep:#78350f;
+    --gold:     #a16207;
+    --gold-mid: #ca8a04;
+    --gold-hi:  #d97706;
+    --gold-pale:#fbbf24;
+    --gold-soft:#fef3c7;
+    --white:    #ffffff;
+    --glass-bg: rgba(28, 25, 23, 0.6);
+    --glass-border: rgba(161, 98, 7, 0.18);
+    --blur: blur(24px) saturate(1.4);
+    --curve: cubic-bezier(0.4, 0, 0.2, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  /* ── Custom cursor ── */
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none; mix-blend-mode: exclusion;
+  }
+  #cursor-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold-pale);
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s var(--curve), opacity 0.3s;
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    pointer-events: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s var(--curve), width 0.3s var(--spring), height 0.3s var(--spring), opacity 0.3s, border-color 0.3s;
+  }
+  body:has(a:hover, button:hover, [role="button"]:hover) #cursor-ring {
+    width: 56px; height: 56px; border-color: rgba(251, 191, 36, 0.7);
+  }
+  /* ── Film grain ── */
+  #grain {
+    position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    opacity: 0.35; mix-blend-mode: overlay;
+    animation: grain 0.4s steps(1) infinite;
+  }
+  @keyframes grain { 0%,100%{background-position:0 0} 10%{background-position:-5% -10%} 20%{background-position:-15% 5%} 30%{background-position:7% -25%} 40%{background-position:-5% 25%} 50%{background-position:-15% 10%} 60%{background-position:15% 0} 70%{background-position:0 15%} 80%{background-position:3% 35%} 90%{background-position:-10% 10%} }
+  /* ── Scroll progress ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 1px; z-index: 8000;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-pale), var(--gold-deep));
+    width: 0%; transition: width 0.1s linear;
+  }
+  /* ── Typography ── */
+  h1, h2, h3, h4 { font-family: 'Bodoni Moda', serif; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+  .serif-italic { font-style: italic; }
+  .label {
+    font-family: 'Jost', sans-serif; font-size: 0.6875rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  }
+  /* ── Gold shimmer text ── */
+  .shimmer {
+    background: linear-gradient(110deg, var(--gold-mid) 0%, var(--gold-pale) 40%, var(--gold-hi) 60%, var(--gold-mid) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 3.5s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  /* ── Scroll reveal ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.9s var(--reveal), transform 0.9s var(--reveal);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.9s var(--reveal), transform 0.9s var(--reveal); }
+  .reveal-left.in { opacity: 1; transform: none; }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.9s var(--reveal), transform 0.9s var(--reveal); }
+  .reveal-right.in { opacity: 1; transform: none; }
+  .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.9s var(--reveal), transform 0.9s var(--reveal); }
+  .reveal-scale.in { opacity: 1; transform: scale(1); }
+  /* stagger children */
+  .stagger > * { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--reveal), transform 0.7s var(--reveal); }
+  .stagger.in > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+  .stagger.in > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s; }
+  .stagger.in > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.2s; }
+  .stagger.in > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.3s; }
+  .stagger.in > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.4s; }
+  .stagger.in > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.5s; }
+  /* ── Liquid glass card ── */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+  }
+  /* ── Buttons ── */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 999px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--gold-mid), var(--gold-hi));
+    color: var(--black); font-family: 'Jost', sans-serif;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.25s var(--spring), box-shadow 0.25s var(--curve), background 0.3s;
+    box-shadow: 0 0 0 0 rgba(202,138,4,0);
+  }
+  .btn-primary:hover { transform: scale(1.04); box-shadow: 0 8px 32px rgba(202,138,4,0.35); }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 32px; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1px solid rgba(161,98,7,0.4);
+    color: var(--sand); font-family: 'Jost', sans-serif;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s, transform 0.25s var(--spring);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-pale); transform: scale(1.03); }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(6,5,4,0.85);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    border-bottom: 1px solid rgba(161,98,7,0.1);
+    padding: 14px 48px;
+  }
+  .nav-logo { font-family: 'Bodoni Moda', serif; font-size: 1.5rem; font-weight: 500; color: var(--cream); text-decoration: none; letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; color: var(--sand); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-pale); }
+  .nav-cta { font-size: 0.75rem; letter-spacing: 0.1em; }
+  .nav-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+  .nav-menu-btn span { display: block; width: 24px; height: 1px; background: var(--sand); transition: transform 0.3s, opacity 0.3s; }
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100svh; min-height: 640px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(120, 53, 15, 0.22) 0%, transparent 70%),
+                radial-gradient(ellipse 100% 100% at 50% 50%, rgba(6,5,4,0.4) 0%, transparent 100%),
+                linear-gradient(170deg, #060504 0%, #111010 30%, #1a1210 60%, #060504 100%);
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    filter: blur(90px); opacity: 0.4; animation: orbFloat 12s ease-in-out infinite;
+  }
+  .hero-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(161,98,7,0.5), transparent 70%); top: -10%; right: -10%; animation-delay: 0s; }
+  .hero-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(120,53,15,0.4), transparent 70%); bottom: 20%; left: -5%; animation-delay: -6s; }
+  .hero-orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(202,138,4,0.3), transparent 70%); top: 40%; right: 30%; animation-delay: -3s; }
+  @keyframes orbFloat { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(20px,-30px) scale(1.05)} 66%{transform:translate(-15px,20px) scale(0.97)} }
+  .hero-image-wrap {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .hero-image-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.08); transform-origin: center 60%;
+    transition: transform 20s linear;
+    opacity: 0.18; mix-blend-mode: luminosity;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, var(--black) 0%, rgba(6,5,4,0.6) 50%, transparent 100%); }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 48px 96px;
+    width: 100%;
+  }
+  .hero-eyebrow { margin-bottom: 24px; }
+  .hero-title {
+    font-size: clamp(3rem, 7vw, 7.5rem); font-weight: 400; line-height: 0.95;
+    margin-bottom: 32px; max-width: 14ch;
+  }
+  .hero-title em { font-style: italic; display: block; color: var(--gold-pale); }
+  .hero-sub { font-size: clamp(0.95rem, 1.4vw, 1.1rem); color: var(--stone); max-width: 44ch; margin-bottom: 48px; line-height: 1.7; font-weight: 300; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-scroll-hint {
+    position: absolute; bottom: 32px; right: 48px; z-index: 2;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dust);
+  }
+  .scroll-line { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  /* ── MARQUEE ── */
+  .marquee-section { padding: 32px 0; border-top: 1px solid rgba(161,98,7,0.1); border-bottom: 1px solid rgba(161,98,7,0.1); overflow: hidden; }
+  .marquee-track { display: flex; gap: 64px; animation: marquee 28s linear infinite; white-space: nowrap; }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-item { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .marquee-item span { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dust); font-weight: 500; }
+  .marquee-diamond { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  /* ── STATS ── */
+  #stats { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .stat-card {
+    padding: 48px 32px; border: 1px solid rgba(161,98,7,0.1);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(161,98,7,0.3); background: rgba(28,25,23,0.3); }
+  .stat-number { font-family: 'Bodoni Moda', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; color: var(--gold-pale); line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
+  /* ── STORY SECTION ── */
+  #story { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .story-visual { position: relative; }
+  .story-frame {
+    aspect-ratio: 4/5; border-radius: 4px; overflow: hidden;
+    background: linear-gradient(135deg, var(--carbon) 0%, var(--smoke) 50%, var(--charcoal) 100%);
+    position: relative;
+  }
+  .story-frame::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(161,98,7,0.15), transparent 70%);
+  }
+  .story-shell-icon {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .story-badge {
+    position: absolute; bottom: -20px; right: -20px; padding: 20px 24px;
+    text-align: center; min-width: 140px;
+  }
+  .story-badge .number { font-family: 'Bodoni Moda', serif; font-size: 2.5rem; font-weight: 400; color: var(--gold-pale); display: block; }
+  .story-badge .text { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
+  .story-text h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 24px; }
+  .story-text .body { color: var(--stone); line-height: 1.8; margin-bottom: 32px; font-weight: 300; }
+  .story-pillars { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+  .pillar { display: flex; align-items: flex-start; gap: 16px; }
+  .pillar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 8px; }
+  .pillar strong { display: block; font-size: 0.875rem; font-weight: 600; color: var(--cream); margin-bottom: 2px; letter-spacing: 0.04em; }
+  .pillar p { font-size: 0.8125rem; color: var(--stone); font-weight: 300; }
+  /* ── PRODUCTS ── */
+  #products { padding: 120px 48px; }
+  .section-header { text-align: center; margin-bottom: 72px; }
+  .section-header h2 { font-size: clamp(2.2rem, 4vw, 3.75rem); margin-bottom: 16px; }
+  .section-header p { color: var(--stone); max-width: 44ch; margin: 0 auto; font-weight: 300; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 1200px; margin: 0 auto; }
+  .product-card { position: relative; overflow: hidden; cursor: pointer; }
+  .product-card:hover .product-img { transform: scale(1.06); }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-card:hover .product-cta { transform: translateY(0); opacity: 1; }
+  .product-img-wrap { aspect-ratio: 3/4; overflow: hidden; background: var(--carbon); }
+  .product-img {
+    width: 100%; height: 100%; object-fit: cover;
+    background: linear-gradient(145deg, var(--carbon), var(--charcoal));
+    transition: transform 0.7s var(--curve);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-overlay {
+    position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,5,4,0.9) 0%, transparent 60%);
+    opacity: 0.6; transition: opacity 0.4s;
+  }
+  .product-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; }
+  .product-name { font-family: 'Bodoni Moda', serif; font-size: 1.25rem; font-weight: 500; margin-bottom: 4px; }
+  .product-desc { font-size: 0.75rem; color: var(--stone); margin-bottom: 16px; }
+  .product-price { font-size: 1rem; font-weight: 500; color: var(--gold-pale); }
+  .product-cta {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+    font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); border-bottom: 1px solid rgba(161,98,7,0.4); padding-bottom: 2px;
+    transform: translateY(10px); opacity: 0; transition: transform 0.3s var(--spring), opacity 0.3s;
+  }
+  /* placeholder product visuals */
+  .product-visual {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--carbon);
+  }
+  .product-visual svg { opacity: 0.4; }
+  /* ── CRAFT / PROCESS ── */
+  #craft { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+  .craft-header { max-width: 56ch; margin-bottom: 80px; }
+  .craft-header h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 20px; }
+  .craft-header p { color: var(--stone); font-weight: 300; line-height: 1.8; }
+  .craft-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .craft-step { padding: 48px 32px; border: 1px solid rgba(161,98,7,0.07); position: relative; overflow: hidden; }
+  .craft-step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 0.5s var(--curve); }
+  .craft-step:hover::before { transform: scaleX(1); }
+  .craft-step-num { font-family: 'Bodoni Moda', serif; font-size: 4rem; font-weight: 400; color: rgba(161,98,7,0.1); line-height: 1; margin-bottom: 24px; display: block; }
+  .craft-step h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 12px; }
+  .craft-step p { font-size: 0.8125rem; color: var(--stone); line-height: 1.7; font-weight: 300; }
+  /* ── SUSTAINABILITY ── */
+  #sustainability {
+    padding: 120px 48px;
+    background: linear-gradient(180deg, var(--black) 0%, var(--carbon) 50%, var(--black) 100%);
+    position: relative; overflow: hidden;
+  }
+  #sustainability::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(161,98,7,0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .sustain-inner { max-width: 1200px; margin: 0 auto; }
+  .sustain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .sustain-text h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 20px; }
+  .sustain-text p { color: var(--stone); font-weight: 300; line-height: 1.8; margin-bottom: 48px; }
+  .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .impact-card { padding: 28px 24px; border: 1px solid rgba(161,98,7,0.08); }
+  .impact-icon { width: 40px; height: 40px; margin-bottom: 12px; }
+  .impact-card strong { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; color: var(--cream); }
+  .impact-card span { font-size: 0.75rem; color: var(--stone); font-weight: 300; }
+  .sustain-visual { position: relative; }
+  .sustain-quote-card { padding: 48px; }
+  .sustain-quote { font-family: 'Bodoni Moda', serif; font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-style: italic; line-height: 1.4; color: var(--cream); margin-bottom: 32px; }
+  .sustain-attribution { display: flex; align-items: center; gap: 16px; }
+  .attribution-line { width: 32px; height: 1px; background: var(--gold); }
+  .attribution-text { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  /* ── TESTIMONIALS ── */
+  #testimonials { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
+  .testi-card { padding: 40px; border: 1px solid rgba(161,98,7,0.08); transition: border-color 0.3s, transform 0.3s var(--spring); }
+  .testi-card:hover { border-color: rgba(161,98,7,0.25); transform: translateY(-4px); }
+  .testi-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+  .star { width: 12px; height: 12px; fill: var(--gold-mid); }
+  .testi-text { font-size: 0.9375rem; color: var(--sand); line-height: 1.7; font-weight: 300; margin-bottom: 28px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--charcoal), var(--dust)); border: 1px solid rgba(161,98,7,0.2); flex-shrink: 0; }
+  .testi-name { font-size: 0.8125rem; font-weight: 600; color: var(--cream); }
+  .testi-loc { font-size: 0.6875rem; color: var(--stone); letter-spacing: 0.08em; }
+  /* ── NEWSLETTER / CTA ── */
+  #cta {
+    padding: 160px 48px;
+    text-align: center; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--black) 0%, #0d0a07 100%);
+  }
+  #cta::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 1000px; height: 400px;
+    background: radial-gradient(ellipse, rgba(161,98,7,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .cta-inner h2 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 20px; }
+  .cta-inner p { color: var(--stone); margin-bottom: 48px; font-weight: 300; }
+  .newsletter-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; padding: 14px 20px; border: 1px solid rgba(161,98,7,0.25); border-right: none;
+    border-radius: 999px 0 0 999px; background: rgba(28,25,23,0.6); color: var(--cream);
+    font-family: 'Jost', sans-serif; font-size: 0.875rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input::placeholder { color: var(--dust); }
+  .newsletter-form input:focus { border-color: rgba(161,98,7,0.5); }
+  .newsletter-form button {
+    padding: 14px 24px; border-radius: 0 999px 999px 0; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--gold-mid), var(--gold-hi));
+    color: var(--black); font-family: 'Jost', sans-serif; font-size: 0.875rem; font-weight: 600;
+    white-space: nowrap; transition: opacity 0.2s;
+  }
+  .newsletter-form button:hover { opacity: 0.9; }
+  /* ── FOOTER ── */
+  footer {
+    padding: 80px 48px 40px;
+    border-top: 1px solid rgba(161,98,7,0.08);
+    background: var(--black);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; max-width: 1200px; margin: 0 auto 64px; }
+  .footer-brand .footer-logo { font-family: 'Bodoni Moda', serif; font-size: 1.75rem; font-weight: 500; color: var(--cream); display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.8125rem; color: var(--stone); line-height: 1.7; max-width: 28ch; font-weight: 300; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(161,98,7,0.2);
+    display: flex; align-items: center; justify-content: center; color: var(--stone);
+    text-decoration: none; font-size: 0.75rem; transition: border-color 0.2s, color 0.2s;
+  }
+  .social-icon:hover { border-color: var(--gold); color: var(--gold-pale); }
+  .footer-col h4 { font-family: 'Jost', sans-serif; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { font-size: 0.8125rem; color: var(--stone); text-decoration: none; font-weight: 300; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid rgba(161,98,7,0.06); padding-top: 32px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-bottom p { font-size: 0.75rem; color: var(--dust); }
+  .footer-bottom a { color: var(--dust); text-decoration: none; }
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .nav-menu-btn { display: flex; }
+    .hero-content { padding: 0 24px 72px; }
+    .hero-scroll-hint { right: 24px; }
+    #stats { padding: 72px 24px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    #story { padding: 80px 24px; }
+    .story-grid { grid-template-columns: 1fr; gap: 48px; }
+    .story-frame { aspect-ratio: 16/9; }
+    #products { padding: 80px 24px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    #craft { padding: 80px 24px; }
+    .craft-steps { grid-template-columns: repeat(2, 1fr); }
+    #sustainability { padding: 80px 24px; }
+    .sustain-grid { grid-template-columns: 1fr; gap: 48px; }
+    #testimonials { padding: 80px 24px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    #cta { padding: 100px 24px; }
+    footer { padding: 64px 24px 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .craft-steps { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input { border-right: 1px solid rgba(161,98,7,0.25); border-radius: 999px; border-bottom: none; border-radius: 999px 999px 0 0; }
+    .newsletter-form button { border-radius: 0 0 999px 999px; }
+    #cta { padding: 80px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger > * { opacity: 1 !important; transform: none !important; }
+  }
+</style>
 </head>
+<body>
 
-<body class="grain antialiased">
+<div id="grain" aria-hidden="true"></div>
+<div id="progress-bar" role="progressbar" aria-label="Reading progress"></div>
+<div id="cursor" aria-hidden="true"><div id="cursor-dot"></div></div>
+<div id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       NAVIGATION
-  ═══════════════════════════════════════════════════════════════ -->
-  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500" aria-label="Main navigation">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12 flex items-center justify-between h-20">
+<!-- ── NAV ── -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="Shellora home">Shellora</a>
+  <ul class="nav-links">
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#craft">Craft</a></li>
+    <li><a href="#sustainability">Values</a></li>
+  </ul>
+  <a href="#products" class="btn-primary nav-cta" aria-label="Shop the collection">Shop Now</a>
+  <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 
-      <!-- Logo -->
-      <a href="/" aria-label="Shellora home" class="flex items-center gap-3 group">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="18" cy="18" r="17" stroke="url(#logoGrad)" stroke-width="1.5"/>
-          <path d="M10 22 Q14 12 18 18 Q22 24 26 14" stroke="url(#logoGrad2)" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <circle cx="18" cy="18" r="3" fill="url(#logoGrad)"/>
-          <defs>
-            <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#d97706"/>
-              <stop offset="1" stop-color="#b45309"/>
-            </linearGradient>
-            <linearGradient id="logoGrad2" x1="10" y1="22" x2="26" y2="14" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#fbbf24"/>
-              <stop offset="1" stop-color="#d97706"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        <span class="font-heading text-2xl font-semibold tracking-wide text-white group-hover:text-gold-400 transition-colors duration-300">Shellora</span>
+<!-- ── HERO ── -->
+<section id="hero" aria-label="Hero — Shellora luxury coconut shell artisanry">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+  <div class="hero-image-wrap" aria-hidden="true">
+    <!-- Decorative SVG representing shell texture -->
+    <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.08;">
+      <defs>
+        <radialGradient id="sg" cx="60%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#ca8a04" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#060504" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="rings" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+          <circle cx="40" cy="40" r="38" fill="none" stroke="#ca8a04" stroke-width="0.3" opacity="0.3"/>
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#ca8a04" stroke-width="0.2" opacity="0.2"/>
+          <circle cx="40" cy="40" r="20" fill="none" stroke="#ca8a04" stroke-width="0.15" opacity="0.15"/>
+        </pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#rings)"/>
+      <rect width="1440" height="900" fill="url(#sg)"/>
+      <ellipse cx="860" cy="360" rx="380" ry="420" fill="none" stroke="#ca8a04" stroke-width="0.5" opacity="0.25"/>
+      <ellipse cx="860" cy="360" rx="280" ry="320" fill="none" stroke="#ca8a04" stroke-width="0.4" opacity="0.2"/>
+      <ellipse cx="860" cy="360" rx="180" ry="210" fill="none" stroke="#ca8a04" stroke-width="0.5" opacity="0.3"/>
+      <ellipse cx="860" cy="360" rx="80" ry="95" fill="none" stroke="#ca8a04" stroke-width="0.6" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="label hero-eyebrow reveal" style="transition-delay:0.1s">Artisan Collection 2025</p>
+    <h1 class="hero-title reveal" style="transition-delay:0.2s">
+      Nature<br>Turned<br><em>Luxury</em>
+    </h1>
+    <p class="hero-sub reveal" style="transition-delay:0.35s">
+      Every piece begins at the foot of a coconut tree. Handcrafted by artisans in coastal workshops, Shellora transforms nature's cast-offs into heirlooms.
+    </p>
+    <div class="hero-actions reveal" style="transition-delay:0.5s">
+      <a href="#products" class="btn-primary">
+        Explore Collection
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-
-      <!-- Desktop nav -->
-      <ul class="hidden lg:flex items-center gap-10 text-sm font-medium tracking-wide" role="list">
-        <li><a href="#products" class="text-obsidian-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">Collection</a></li>
-        <li><a href="#craft" class="text-obsidian-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">Our Craft</a></li>
-        <li><a href="#values" class="text-obsidian-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">Sustainability</a></li>
-        <li><a href="#testimonials" class="text-obsidian-300 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded">Stories</a></li>
-      </ul>
-
-      <!-- CTA -->
-      <div class="flex items-center gap-4">
-        <a href="#products" class="hidden lg:inline-flex btn-gold items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white cursor-pointer">
-          <span>Shop Now</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <!-- Mobile hamburger -->
-        <button id="menu-btn" class="lg:hidden p-2 text-obsidian-300 hover:text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg id="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <svg id="icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden lg:hidden glass border-t border-white/5 px-6 py-6" role="navigation" aria-label="Mobile navigation">
-      <ul class="flex flex-col gap-6 text-base font-medium">
-        <li><a href="#products" class="text-obsidian-200 hover:text-white transition-colors">Collection</a></li>
-        <li><a href="#craft" class="text-obsidian-200 hover:text-white transition-colors">Our Craft</a></li>
-        <li><a href="#values" class="text-obsidian-200 hover:text-white transition-colors">Sustainability</a></li>
-        <li><a href="#testimonials" class="text-obsidian-200 hover:text-white transition-colors">Stories</a></li>
-        <li><a href="#products" class="btn-gold inline-flex justify-center px-6 py-3 rounded-full text-sm font-semibold text-white cursor-pointer"><span>Shop Collection</span></a></li>
-      </ul>
-    </div>
-  </nav>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════════════════════════════ -->
-  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-20" aria-label="Hero">
-
-    <!-- Background orbs -->
-    <div class="orb w-[600px] h-[600px] top-[-200px] right-[-150px] opacity-20" style="background: radial-gradient(circle, #d97706, #b45309, transparent);" aria-hidden="true"></div>
-    <div class="orb w-[400px] h-[400px] bottom-[0] left-[-100px] opacity-10" style="background: radial-gradient(circle, #92400e, transparent);" aria-hidden="true"></div>
-    <div class="orb w-[300px] h-[300px] top-[40%] left-[40%] opacity-8" style="background: radial-gradient(circle, #78716c, transparent);" aria-hidden="true"></div>
-
-    <!-- Subtle grid -->
-    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(217,119,6,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(217,119,6,0.3) 1px, transparent 1px); background-size: 80px 80px;" aria-hidden="true"></div>
-
-    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12 w-full">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-
-        <!-- Left: Copy -->
-        <div>
-          <div class="reveal inline-flex items-center gap-2 glass-gold rounded-full px-4 py-2 mb-8">
-            <div class="w-2 h-2 rounded-full bg-gold-400 animate-pulse" aria-hidden="true"></div>
-            <span class="text-xs font-semibold tracking-[0.15em] uppercase text-gold-400">Sustainable Luxury</span>
-          </div>
-
-          <h1 class="font-heading text-5xl sm:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-8 reveal" style="transition-delay:0.1s">
-            Nature's Shell,<br/>
-            <em class="not-italic gold-text">Refined</em><br/>
-            to Perfection
-          </h1>
-
-          <p class="text-obsidian-300 text-lg leading-relaxed max-w-md mb-10 reveal" style="transition-delay:0.2s">
-            Each Shellora piece is hand-carved from sustainably harvested coconut shells — where ancient craft meets contemporary luxury.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-4 stagger" style="transition-delay:0.3s">
-            <a href="#products" class="btn-gold inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-semibold text-white text-base cursor-pointer">
-              <span>Explore Collection</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#craft" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-semibold border border-obsidian-600 text-obsidian-200 hover:border-gold-600 hover:text-white transition-all duration-300 cursor-pointer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polygon points="5,3 19,12 5,21 5,3"/></svg>
-              <span>Watch Process</span>
-            </a>
-          </div>
-
-          <!-- Trust badges -->
-          <div class="flex flex-wrap items-center gap-6 mt-12 reveal" style="transition-delay:0.4s">
-            <div class="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-gold-500" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span class="text-xs text-obsidian-400 tracking-wide">100% Handcrafted</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-gold-500" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span class="text-xs text-obsidian-400 tracking-wide">Zero Waste Process</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-gold-500" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span class="text-xs text-obsidian-400 tracking-wide">Ships Worldwide</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Hero image composition -->
-        <div class="relative reveal-right" aria-hidden="true">
-
-          <!-- Main product image -->
-          <div class="relative z-10 rounded-3xl overflow-hidden aspect-[4/5] max-w-md mx-auto shadow-[0_60px_120px_rgba(0,0,0,0.8)]">
-            <img
-              id="hero-img"
-              src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800&q=85"
-              alt="Handcrafted coconut shell bowl with gold accents"
-              class="w-full h-full object-cover"
-              loading="eager"
-              width="600"
-              height="750"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/60 via-transparent to-transparent"></div>
-
-            <!-- Floating badge -->
-            <div class="absolute bottom-6 left-6 right-6 glass rounded-2xl px-5 py-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-xs text-obsidian-400 mb-1">Artisan Collection</p>
-                  <p class="font-heading text-lg font-semibold text-white">Shell Bowl No.7</p>
-                </div>
-                <div class="text-right">
-                  <p class="text-xs text-obsidian-400 mb-1">From</p>
-                  <p class="font-heading text-xl font-bold gold-text">€89</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Floating accent cards -->
-          <div class="absolute top-12 -left-8 glass rounded-2xl p-4 animate-float shadow-xl hidden lg:block">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gold-600/20 flex items-center justify-center">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
-              <div>
-                <p class="text-[11px] text-obsidian-400">Rated</p>
-                <p class="text-sm font-semibold text-white">4.9 / 5.0</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="absolute bottom-32 -right-8 glass rounded-2xl p-4 animate-float-slow shadow-xl hidden lg:block">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-emerald-600/20 flex items-center justify-center">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </div>
-              <div>
-                <p class="text-[11px] text-obsidian-400">Eco certified</p>
-                <p class="text-sm font-semibold text-white">100% Natural</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Decorative ring -->
-          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div class="w-[110%] h-[110%] rounded-[40%] border border-gold-700/10 animate-spin" style="animation-duration:30s;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scroll indicator -->
-    <a href="#marquee" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-obsidian-500 hover:text-gold-500 transition-colors cursor-pointer" aria-label="Scroll down">
-      <span class="text-xs tracking-[0.15em] uppercase">Scroll</span>
-      <div class="w-px h-12 bg-gradient-to-b from-obsidian-500 to-transparent animate-pulse"></div>
-    </a>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       MARQUEE
-  ═══════════════════════════════════════════════════════════════ -->
-  <div id="marquee" class="py-6 border-y border-obsidian-800 overflow-hidden" aria-hidden="true">
-    <div class="marquee-track">
-      <template id="marquee-item">
-        <span class="inline-flex items-center gap-8 px-8 text-sm font-medium tracking-[0.12em] uppercase text-obsidian-500">
-          <span class="text-gold-700">✦</span> Handcrafted in Sri Lanka
-          <span class="text-gold-700">✦</span> Zero Waste
-          <span class="text-gold-700">✦</span> Natural Finish
-          <span class="text-gold-700">✦</span> Artisan Made
-          <span class="text-gold-700">✦</span> Sustainable
-          <span class="text-gold-700">✦</span> Fair Trade
-          <span class="text-gold-700">✦</span> Limited Editions
-          <span class="text-gold-700">✦</span> Luxury Quality
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-      </template>
+      <a href="#story" class="btn-ghost">Our Story</a>
     </div>
   </div>
 
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span class="scroll-line"></span>
+    <span>Scroll</span>
+  </div>
+</section>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       STATS
-  ═══════════════════════════════════════════════════════════════ -->
-  <section class="py-20" aria-label="Statistics">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian-800 rounded-3xl overflow-hidden">
-        <div class="bg-obsidian-950 p-10 text-center reveal">
-          <div class="font-heading text-5xl font-bold gold-text counter" data-target="4800">0</div>
-          <p class="text-obsidian-400 text-sm mt-2 tracking-wide">Products Sold</p>
+<!-- ── MARQUEE ── -->
+<div class="marquee-section" aria-label="Brand values">
+  <div class="marquee-track" aria-hidden="true">
+    <div class="marquee-item"><span>Handcrafted</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Sustainable</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Fair Trade</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Zero Waste</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Artisan Made</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>EU Shipping</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Certified Organic</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Carbon Neutral</span><div class="marquee-diamond"></div></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span>Handcrafted</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Sustainable</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Fair Trade</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Zero Waste</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Artisan Made</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>EU Shipping</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Certified Organic</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span>Carbon Neutral</span><div class="marquee-diamond"></div></div>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<section id="stats" aria-label="Brand statistics">
+  <div class="stats-grid stagger">
+    <div class="stat-card">
+      <div class="stat-number" data-count="12">0</div>
+      <div class="stat-label">Years of Craft</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="4800">0</div>
+      <div class="stat-label">Pieces Crafted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="38">0</div>
+      <div class="stat-label">Master Artisans</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-count="96" data-suffix="%">0</div>
+      <div class="stat-label">Customer Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<section id="story" aria-label="Our story">
+  <div class="story-grid">
+    <div class="story-visual reveal-left">
+      <div class="story-frame">
+        <div class="story-shell-icon">
+          <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Decorative coconut shell illustration">
+            <circle cx="100" cy="100" r="90" stroke="#ca8a04" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="70" stroke="#ca8a04" stroke-width="0.4" opacity="0.25"/>
+            <circle cx="100" cy="100" r="50" stroke="#ca8a04" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="100" cy="100" r="30" stroke="#ca8a04" stroke-width="0.6" opacity="0.4"/>
+            <circle cx="100" cy="100" r="10" fill="#ca8a04" opacity="0.3"/>
+            <line x1="100" y1="10" x2="100" y2="190" stroke="#ca8a04" stroke-width="0.3" opacity="0.2"/>
+            <line x1="10" y1="100" x2="190" y2="100" stroke="#ca8a04" stroke-width="0.3" opacity="0.2"/>
+            <line x1="27" y1="27" x2="173" y2="173" stroke="#ca8a04" stroke-width="0.3" opacity="0.15"/>
+            <line x1="173" y1="27" x2="27" y2="173" stroke="#ca8a04" stroke-width="0.3" opacity="0.15"/>
+          </svg>
         </div>
-        <div class="bg-obsidian-950 p-10 text-center reveal" style="transition-delay:0.1s">
-          <div class="font-heading text-5xl font-bold gold-text counter" data-target="38">0</div>
-          <p class="text-obsidian-400 text-sm mt-2 tracking-wide">Countries Reached</p>
-        </div>
-        <div class="bg-obsidian-950 p-10 text-center reveal" style="transition-delay:0.2s">
-          <div class="font-heading text-5xl font-bold gold-text">4.9<span class="text-3xl">★</span></div>
-          <p class="text-obsidian-400 text-sm mt-2 tracking-wide">Average Rating</p>
-        </div>
-        <div class="bg-obsidian-950 p-10 text-center reveal" style="transition-delay:0.3s">
-          <div class="font-heading text-5xl font-bold gold-text counter" data-target="12">0</div>
-          <p class="text-obsidian-400 text-sm mt-2 tracking-wide">Years of Craft</p>
-        </div>
+      </div>
+      <div class="story-badge glass">
+        <span class="number shimmer">12</span>
+        <span class="text">Years of Artisanry</span>
       </div>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       PRODUCTS
-  ═══════════════════════════════════════════════════════════════ -->
-  <section id="products" class="py-24" aria-labelledby="products-heading">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-
-      <!-- Section header -->
-      <div class="text-center mb-16 reveal">
-        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600 mb-4">Curated Collection</p>
-        <h2 id="products-heading" class="font-heading text-4xl lg:text-5xl font-bold text-white mb-6">
-          Shell Artistry,<br/><em class="not-italic gold-text">Reimagined</em>
-        </h2>
-        <p class="text-obsidian-400 text-lg max-w-xl mx-auto">Each piece tells the story of skilled hands, sustainable sourcing, and centuries of craft tradition.</p>
+    <div class="story-text reveal-right">
+      <p class="label" style="margin-bottom:16px">Chapter I — Origin</p>
+      <h2>Born from the <em class="serif-italic">forest floor</em></h2>
+      <p class="body">In the coastal villages of South Asia, coconut shells were once discarded. Shellora saw something different — the natural grain, the warm depth, the organic curves that no factory can replicate. We partnered with master craftspeople to transform these overlooked remnants into enduring luxury objects.</p>
+      <div class="story-pillars">
+        <div class="pillar">
+          <div class="pillar-dot"></div>
+          <div>
+            <strong>No two pieces alike</strong>
+            <p>Each shell carries a unique grain pattern, an individual fingerprint of nature.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot"></div>
+          <div>
+            <strong>Traditional techniques</strong>
+            <p>Hand-carved, hand-finished, using tools passed down through generations.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot"></div>
+          <div>
+            <strong>Ethically sourced</strong>
+            <p>Shells collected after harvest. No trees cut. No shortcuts taken.</p>
+          </div>
+        </div>
       </div>
+      <a href="#craft" class="btn-ghost">See How We Make It</a>
+    </div>
+  </div>
+</section>
 
-      <!-- Product grid -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
-
-        <!-- Product 1 -->
-        <article class="product-card glass rounded-3xl overflow-hidden group cursor-pointer">
-          <div class="relative overflow-hidden aspect-[4/3]">
-            <img
-              src="https://images.unsplash.com/photo-1591367003832-e90f2e5d0095?w=600&q=80"
-              alt="Coconut shell serving bowl set"
-              class="w-full h-full object-cover"
-              loading="lazy"
-              width="600"
-              height="450"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 to-transparent"></div>
-            <div class="absolute top-4 right-4 glass-gold rounded-full px-3 py-1">
-              <span class="text-xs font-semibold text-gold-300">Bestseller</span>
-            </div>
-          </div>
-          <div class="p-6">
-            <p class="text-xs text-gold-600 font-semibold tracking-wider uppercase mb-2">Kitchen & Dining</p>
-            <h3 class="font-heading text-xl font-semibold text-white mb-2">Shell Bowl Collection</h3>
-            <p class="text-obsidian-400 text-sm leading-relaxed mb-5">Hand-polished serving bowls with organic golden oil finish. Food-safe and dishwasher-resistant.</p>
-            <div class="flex items-center justify-between">
-              <span class="font-heading text-2xl font-bold gold-text">€64 – €149</span>
-              <button class="btn-gold px-5 py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer" aria-label="Add Shell Bowl Collection to cart">
-                <span>Add to Cart</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Product 2 -->
-        <article class="product-card glass rounded-3xl overflow-hidden group cursor-pointer">
-          <div class="relative overflow-hidden aspect-[4/3]">
-            <img
-              src="https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?w=600&q=80"
-              alt="Coconut shell candle holders with warm glow"
-              class="w-full h-full object-cover"
-              loading="lazy"
-              width="600"
-              height="450"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 to-transparent"></div>
-            <div class="absolute top-4 right-4 glass-gold rounded-full px-3 py-1">
-              <span class="text-xs font-semibold text-gold-300">New</span>
-            </div>
-          </div>
-          <div class="p-6">
-            <p class="text-xs text-gold-600 font-semibold tracking-wider uppercase mb-2">Home Décor</p>
-            <h3 class="font-heading text-xl font-semibold text-white mb-2">Shell Candle Holders</h3>
-            <p class="text-obsidian-400 text-sm leading-relaxed mb-5">Natural coconut half-shells that cast warm, ambient light patterns across your living space.</p>
-            <div class="flex items-center justify-between">
-              <span class="font-heading text-2xl font-bold gold-text">€39 – €89</span>
-              <button class="btn-gold px-5 py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer" aria-label="Add Shell Candle Holders to cart">
-                <span>Add to Cart</span>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Product 3 -->
-        <article class="product-card glass rounded-3xl overflow-hidden group cursor-pointer sm:col-span-2 lg:col-span-1">
-          <div class="relative overflow-hidden aspect-[4/3]">
-            <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80"
-              alt="Handcrafted coconut shell jewelry and accessories"
-              class="w-full h-full object-cover"
-              loading="lazy"
-              width="600"
-              height="450"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 to-transparent"></div>
-            <div class="absolute top-4 right-4 glass-gold rounded-full px-3 py-1">
-              <span class="text-xs font-semibold text-gold-300">Limited</span>
-            </div>
-          </div>
-          <div class="p-6">
-            <p class="text-xs text-gold-600 font-semibold tracking-wider uppercase mb-2">Accessories</p>
-            <h3 class="font-heading text-xl font-semibold text-white mb-2">Shell Jewellery Set</h3>
-            <p class="text-obsidian-400 text-sm leading-relaxed mb-5">Micro-carved shell jewellery — bracelets, pendants, and earrings in limited-edition designs.</p>
-            <div class="flex items-center justify-between">
-              <span class="font-heading text-2xl font-bold gold-text">€28 – €75</span>
-              <button class="btn-gold px-5 py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer" aria-label="Add Shell Jewellery Set to cart">
-                <span>Add to Cart</span>
-              </button>
-            </div>
-          </div>
-        </article>
+<!-- ── PRODUCTS ── -->
+<section id="products" aria-label="Product collection">
+  <div class="section-header reveal">
+    <p class="label" style="margin-bottom:12px">The Collection</p>
+    <h2>Crafted for the <em class="serif-italic">discerning eye</em></h2>
+    <p>Each piece is a collaboration between artisan and nature — shaped by hand, finished with care.</p>
+  </div>
+  <div class="products-grid stagger" role="list">
+    <!-- Product 1 -->
+    <article class="product-card" role="listitem" tabindex="0" aria-label="Shell Bowl — from €89">
+      <div class="product-img-wrap">
+        <div class="product-visual">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="60" cy="75" rx="52" ry="20" fill="#292524"/>
+            <path d="M8 65 Q60 20 112 65 Q90 90 60 95 Q30 90 8 65Z" fill="#1c1917"/>
+            <path d="M8 65 Q60 20 112 65" fill="none" stroke="#ca8a04" stroke-width="0.8" opacity="0.5"/>
+            <ellipse cx="60" cy="65" rx="52" ry="10" fill="none" stroke="#ca8a04" stroke-width="0.5" opacity="0.3"/>
+            <circle cx="60" cy="65" r="20" fill="none" stroke="#ca8a04" stroke-width="0.5" opacity="0.2"/>
+          </svg>
+        </div>
       </div>
+      <div class="product-overlay" aria-hidden="true"></div>
+      <div class="product-info">
+        <div class="product-name">Shell Bowl</div>
+        <div class="product-desc">Hand-turned from a single coconut shell half</div>
+        <div class="product-price">From €89</div>
+        <div class="product-cta" aria-hidden="true">
+          View Details
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </article>
+    <!-- Product 2 -->
+    <article class="product-card" role="listitem" tabindex="0" aria-label="Candle Vessel — from €64">
+      <div class="product-img-wrap">
+        <div class="product-visual">
+          <svg width="80" height="130" viewBox="0 0 80 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="40" cy="115" rx="35" ry="10" fill="#292524"/>
+            <rect x="10" y="35" width="60" height="80" rx="4" fill="#1c1917"/>
+            <ellipse cx="40" cy="35" rx="30" ry="10" fill="#292524"/>
+            <line x1="40" y1="10" x2="40" y2="35" stroke="#ca8a04" stroke-width="1" opacity="0.6"/>
+            <ellipse cx="40" cy="8" rx="4" ry="6" fill="#d97706" opacity="0.7"/>
+            <rect x="12" y="37" width="56" height="76" rx="3" fill="none" stroke="#ca8a04" stroke-width="0.4" opacity="0.2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-overlay" aria-hidden="true"></div>
+      <div class="product-info">
+        <div class="product-name">Candle Vessel</div>
+        <div class="product-desc">Polished shell with beeswax candle inset</div>
+        <div class="product-price">From €64</div>
+        <div class="product-cta" aria-hidden="true">
+          View Details
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </article>
+    <!-- Product 3 -->
+    <article class="product-card" role="listitem" tabindex="0" aria-label="Serving Set — from €145">
+      <div class="product-img-wrap">
+        <div class="product-visual">
+          <svg width="140" height="100" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="45" cy="68" rx="38" ry="14" fill="#1c1917"/>
+            <ellipse cx="45" cy="68" rx="38" ry="6" fill="#292524"/>
+            <ellipse cx="95" cy="72" rx="28" ry="10" fill="#1c1917"/>
+            <ellipse cx="95" cy="72" rx="28" ry="4.5" fill="#292524"/>
+            <path d="M7 55 Q45 25 83 55 Q65 75 45 78 Q25 75 7 55Z" fill="#161312"/>
+            <path d="M67 60 Q95 38 123 60 Q109 75 95 77 Q81 75 67 60Z" fill="#161312"/>
+            <ellipse cx="45" cy="55" rx="38" ry="8" fill="none" stroke="#ca8a04" stroke-width="0.5" opacity="0.3"/>
+            <ellipse cx="95" cy="60" rx="28" ry="6" fill="none" stroke="#ca8a04" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-overlay" aria-hidden="true"></div>
+      <div class="product-info">
+        <div class="product-name">Serving Set</div>
+        <div class="product-desc">Graduated bowl and ladle, matched grain</div>
+        <div class="product-price">From €145</div>
+        <div class="product-cta" aria-hidden="true">
+          View Details
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div style="text-align:center;margin-top:56px;" class="reveal">
+    <a href="#products" class="btn-ghost">View Full Collection</a>
+  </div>
+</section>
 
-      <div class="text-center mt-12 reveal">
-        <a href="#" class="inline-flex items-center gap-3 text-gold-500 hover:text-gold-300 font-semibold transition-colors duration-200 cursor-pointer group">
-          <span>View Full Collection</span>
-          <svg class="group-hover:translate-x-1 transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+<!-- ── CRAFT ── -->
+<section id="craft" aria-label="Our craft process">
+  <div class="craft-header reveal">
+    <p class="label" style="margin-bottom:16px">Chapter II — Process</p>
+    <h2>How a shell becomes an <em class="serif-italic">heirloom</em></h2>
+    <p>No shortcuts. No machines where hands will do. Every stage is a conversation between craftsperson and material.</p>
+  </div>
+  <div class="craft-steps stagger">
+    <div class="craft-step">
+      <span class="craft-step-num">01</span>
+      <h3>Selection</h3>
+      <p>Artisans hand-pick shells for density and grain beauty — only 1 in 5 passes our criteria. Cracked, thin, or uniform shells are returned to compost.</p>
+    </div>
+    <div class="craft-step">
+      <span class="craft-step-num">02</span>
+      <h3>Curing</h3>
+      <p>Selected shells dry for 6–8 weeks in the open air, hardening naturally. No kiln, no chemicals. Time is the only cure we trust.</p>
+    </div>
+    <div class="craft-step">
+      <span class="craft-step-num">03</span>
+      <h3>Carving</h3>
+      <p>Using chisels passed through families, our artisans follow the grain — never fighting it. The shell dictates the form; the craftsperson listens.</p>
+    </div>
+    <div class="craft-step">
+      <span class="craft-step-num">04</span>
+      <h3>Finishing</h3>
+      <p>Three days of progressive sanding. A final coat of food-safe coconut oil, rubbed by hand, bringing out the shell's inner warmth. No lacquer. Never.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUSTAINABILITY ── -->
+<section id="sustainability" aria-label="Sustainability values">
+  <div class="sustain-inner">
+    <div class="sustain-grid">
+      <div class="sustain-text">
+        <p class="label reveal" style="margin-bottom:16px">Chapter III — Values</p>
+        <h2 class="reveal">Luxury that leaves <em class="serif-italic">nothing behind</em></h2>
+        <p class="reveal" style="transition-delay:0.1s">We believe the finest things are those that give back. Every Shellora piece carries a net-negative footprint — from harvest to your doorstep, we offset more carbon than we produce.</p>
+        <div class="impact-grid reveal" style="transition-delay:0.2s">
+          <div class="impact-card">
+            <svg class="impact-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" stroke="#ca8a04" stroke-width="0.8" opacity="0.4"/>
+              <path d="M20 10 C15 15 10 20 15 28 C18 32 22 32 25 28 C30 20 25 15 20 10Z" fill="none" stroke="#ca8a04" stroke-width="1.2"/>
+            </svg>
+            <strong>Zero Deforestation</strong>
+            <span>Only post-harvest shells, always</span>
+          </div>
+          <div class="impact-card">
+            <svg class="impact-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" stroke="#ca8a04" stroke-width="0.8" opacity="0.4"/>
+              <path d="M12 28 L20 12 L28 28" stroke="#ca8a04" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M14.5 23 H25.5" stroke="#ca8a04" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <strong>Carbon Neutral+</strong>
+            <span>Offset 150% of all emissions</span>
+          </div>
+          <div class="impact-card">
+            <svg class="impact-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" stroke="#ca8a04" stroke-width="0.8" opacity="0.4"/>
+              <circle cx="20" cy="20" r="8" stroke="#ca8a04" stroke-width="1.2"/>
+              <path d="M20 8 V12 M20 28 V32 M8 20 H12 M28 20 H32" stroke="#ca8a04" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <strong>Fair Wages</strong>
+            <span>3× local minimum, always</span>
+          </div>
+          <div class="impact-card">
+            <svg class="impact-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" stroke="#ca8a04" stroke-width="0.8" opacity="0.4"/>
+              <path d="M14 20 L18 24 L26 16" stroke="#ca8a04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <strong>Plastic-Free</strong>
+            <span>All packaging compostable</span>
+          </div>
+        </div>
+      </div>
+      <div class="sustain-visual reveal-right">
+        <blockquote class="sustain-quote-card glass">
+          <p class="sustain-quote">"We are not borrowing the earth from our children. We are borrowing the craft from our ancestors."</p>
+          <div class="sustain-attribution">
+            <div class="attribution-line"></div>
+            <span class="attribution-text">Ravi, Lead Artisan — Shellora</span>
+          </div>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials" aria-label="Customer testimonials">
+  <div class="section-header reveal">
+    <p class="label" style="margin-bottom:12px">What Our Customers Say</p>
+    <h2>Loved across <em class="serif-italic">Europe</em></h2>
+  </div>
+  <div class="testi-grid stagger">
+    <article class="testi-card">
+      <div class="testi-stars" aria-label="5 stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-text">"The shell bowl is the most beautiful thing on our dining table. I had to explain to every guest where it came from — Shellora has become a conversation piece."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" aria-hidden="true"></div>
+        <div>
+          <div class="testi-name">Mireille D.</div>
+          <div class="testi-loc">Paris, France</div>
+        </div>
+      </div>
+    </article>
+    <article class="testi-card">
+      <div class="testi-stars" aria-label="5 stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-text">"Bought the candle vessel as a housewarming gift and immediately ordered one for myself. The texture, the warmth of it — nothing mass-produced comes close."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" aria-hidden="true"></div>
+        <div>
+          <div class="testi-name">Thomas B.</div>
+          <div class="testi-loc">Berlin, Germany</div>
+        </div>
+      </div>
+    </article>
+    <article class="testi-card">
+      <div class="testi-stars" aria-label="5 stars">
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-text">"I appreciate everything about this brand — the craft, the honesty, the packaging. It arrived in a compostable box with a handwritten note from the artisan who made it."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" aria-hidden="true"></div>
+        <div>
+          <div class="testi-name">Sofía L.</div>
+          <div class="testi-loc">Barcelona, Spain</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta" aria-label="Newsletter sign-up">
+  <div class="cta-inner">
+    <p class="label reveal" style="margin-bottom:16px">Join the Circle</p>
+    <h2 class="reveal">The first to know. <em class="serif-italic">Always.</em></h2>
+    <p class="reveal" style="transition-delay:0.1s">New pieces, craft notes, and the occasional behind-the-scenes story from our workshops — straight to your inbox.</p>
+    <form class="newsletter-form reveal" style="transition-delay:0.2s" onsubmit="handleSignup(event)">
+      <label for="email-input" class="sr-only">Email address</label>
+      <input type="email" id="email-input" name="email" placeholder="your@email.com" required autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p id="signup-msg" style="margin-top:16px;font-size:0.8125rem;color:var(--gold);opacity:0;transition:opacity 0.4s" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Shellora</span>
+      <p>Handcrafted coconut shell artisanry, rooted in tradition, made for the modern home.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Pinterest">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.55c0-1.45.84-2.54 1.89-2.54.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.88 1.54 1.88 1.84 0 3.09-2.36 3.09-5.15 0-2.13-1.44-3.63-3.49-3.63-2.37 0-3.77 1.78-3.77 3.62 0 .72.28 1.48.62 1.9.07.08.08.15.06.23-.06.26-.2.84-.23.95-.04.15-.13.18-.3.11-1.11-.52-1.81-2.14-1.81-3.44 0-2.79 2.03-5.37 5.85-5.37 3.07 0 5.46 2.19 5.46 5.11 0 3.05-1.92 5.5-4.58 5.5-.9 0-1.74-.47-2.03-1.02l-.55 2.07c-.2.77-.74 1.73-1.1 2.32.83.26 1.72.4 2.63.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
         </a>
       </div>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       OUR CRAFT
-  ═══════════════════════════════════════════════════════════════ -->
-  <section id="craft" class="py-24 relative overflow-hidden" aria-labelledby="craft-heading">
-
-    <!-- Background glow -->
-    <div class="orb w-[500px] h-[500px] top-0 right-0 opacity-10" style="background: radial-gradient(circle, #92400e, transparent);" aria-hidden="true"></div>
-
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-      <div class="grid lg:grid-cols-2 gap-20 items-center">
-
-        <!-- Image mosaic -->
-        <div class="relative reveal-left">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="rounded-2xl overflow-hidden aspect-square shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80" alt="Artisan carving a coconut shell" class="w-full h-full object-cover" loading="lazy" width="400" height="400"/>
-            </div>
-            <div class="rounded-2xl overflow-hidden aspect-[9/16] -mt-8 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1591271542703-e04bcced8a14?w=400&q=80" alt="Close-up of shell texture and natural grain" class="w-full h-full object-cover" loading="lazy" width="400" height="711"/>
-            </div>
-            <div class="rounded-2xl overflow-hidden aspect-[16/9] col-span-2 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=800&q=80" alt="Artisan workshop with coconut shell products" class="w-full h-full object-cover" loading="lazy" width="800" height="450"/>
-            </div>
-          </div>
-
-          <!-- Overlay badge -->
-          <div class="absolute -bottom-6 -right-6 glass-gold rounded-2xl p-6 max-w-[200px] shadow-2xl">
-            <p class="font-heading text-4xl font-bold text-white">12+</p>
-            <p class="text-gold-400 text-sm font-medium mt-1">Years of Master Craft</p>
-          </div>
-        </div>
-
-        <!-- Copy -->
-        <div class="reveal-right">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600 mb-6">The Shellora Process</p>
-          <h2 id="craft-heading" class="font-heading text-4xl lg:text-5xl font-bold text-white mb-8 leading-tight">
-            Every Shell Has<br/>a <em class="not-italic gold-text">Story to Tell</em>
-          </h2>
-          <p class="text-obsidian-300 text-lg leading-relaxed mb-10">
-            We partner with artisan communities in Sri Lanka and the Philippines, using coconut shells that would otherwise be discarded. No two pieces are identical — and that's intentional.
-          </p>
-
-          <!-- Process steps -->
-          <ol class="space-y-6 stagger" aria-label="Crafting process">
-            <li class="flex gap-5 items-start">
-              <div class="flex-shrink-0 w-10 h-10 rounded-full glass-gold flex items-center justify-center font-heading font-bold text-gold-400">1</div>
-              <div>
-                <h3 class="font-semibold text-white mb-1">Sustainable Harvest</h3>
-                <p class="text-obsidian-400 text-sm leading-relaxed">Shells are sourced from coconut farms — a natural by-product, never cut for shell production alone.</p>
-              </div>
-            </li>
-            <li class="flex gap-5 items-start">
-              <div class="flex-shrink-0 w-10 h-10 rounded-full glass-gold flex items-center justify-center font-heading font-bold text-gold-400">2</div>
-              <div>
-                <h3 class="font-semibold text-white mb-1">Hand Selection</h3>
-                <p class="text-obsidian-400 text-sm leading-relaxed">Master artisans select shells by grain, density, and curvature. Only the finest 15% pass our standards.</p>
-              </div>
-            </li>
-            <li class="flex gap-5 items-start">
-              <div class="flex-shrink-0 w-10 h-10 rounded-full glass-gold flex items-center justify-center font-heading font-bold text-gold-400">3</div>
-              <div>
-                <h3 class="font-semibold text-white mb-1">Carving & Polishing</h3>
-                <p class="text-obsidian-400 text-sm leading-relaxed">Each piece is hand-carved, sanded through 6 grit stages, and finished with natural, food-safe oils.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#products">All Pieces</a></li>
+        <li><a href="#products">Shell Bowls</a></li>
+        <li><a href="#products">Candle Vessels</a></li>
+        <li><a href="#products">Gift Sets</a></li>
+        <li><a href="#products">New Arrivals</a></li>
+      </ul>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       VALUES / SUSTAINABILITY
-  ═══════════════════════════════════════════════════════════════ -->
-  <section id="values" class="py-24" aria-labelledby="values-heading">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-
-      <div class="text-center mb-16 reveal">
-        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600 mb-4">Our Commitment</p>
-        <h2 id="values-heading" class="font-heading text-4xl lg:text-5xl font-bold text-white mb-6">Luxury That <em class="not-italic gold-text">Gives Back</em></h2>
-        <p class="text-obsidian-400 text-lg max-w-xl mx-auto">Shellora exists at the intersection of beauty and responsibility. Every purchase makes an impact.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
-
-        <div class="glass rounded-3xl p-8 group hover:border-gold-700/30 transition-all duration-300">
-          <div class="w-14 h-14 rounded-2xl glass-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 4a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6 6 6 0 0 0-6-6"/></svg>
-          </div>
-          <h3 class="font-heading text-xl font-semibold text-white mb-3">Zero Waste Philosophy</h3>
-          <p class="text-obsidian-400 text-sm leading-relaxed">Every scrap of shell is repurposed. Coconut dust becomes fertiliser. Nothing leaves our workshop as waste.</p>
-        </div>
-
-        <div class="glass rounded-3xl p-8 group hover:border-gold-700/30 transition-all duration-300">
-          <div class="w-14 h-14 rounded-2xl glass-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="font-heading text-xl font-semibold text-white mb-3">Fair Trade Committed</h3>
-          <p class="text-obsidian-400 text-sm leading-relaxed">Artisans earn 3× the local average wage. We invest in their community infrastructure, healthcare, and education.</p>
-        </div>
-
-        <div class="glass rounded-3xl p-8 group hover:border-gold-700/30 transition-all duration-300 sm:col-span-2 lg:col-span-1">
-          <div class="w-14 h-14 rounded-2xl glass-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
-          </div>
-          <h3 class="font-heading text-xl font-semibold text-white mb-3">Carbon-Neutral Shipping</h3>
-          <p class="text-obsidian-400 text-sm leading-relaxed">Every shipment is offset through certified reforestation projects. We plant 1 tree per order, guaranteed.</p>
-        </div>
-      </div>
-
-      <!-- Impact bar -->
-      <div class="mt-16 glass-gold rounded-3xl p-10 reveal">
-        <div class="grid sm:grid-cols-3 gap-8 text-center">
-          <div>
-            <div class="font-heading text-4xl font-bold text-white mb-2"><span class="counter" data-target="12400">0</span></div>
-            <p class="text-gold-400 text-sm">Trees planted</p>
-          </div>
-          <div class="sm:border-x border-gold-800">
-            <div class="font-heading text-4xl font-bold text-white mb-2"><span class="counter" data-target="480">0</span>t</div>
-            <p class="text-gold-400 text-sm">CO₂ offset (tonnes)</p>
-          </div>
-          <div>
-            <div class="font-heading text-4xl font-bold text-white mb-2"><span class="counter" data-target="142">0</span></div>
-            <p class="text-gold-400 text-sm">Artisan families supported</p>
-          </div>
-        </div>
-      </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#craft">Our Craft</a></li>
+        <li><a href="#sustainability">Sustainability</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       TESTIMONIALS
-  ═══════════════════════════════════════════════════════════════ -->
-  <section id="testimonials" class="py-24 relative overflow-hidden" aria-labelledby="testimonials-heading">
-
-    <div class="orb w-[400px] h-[400px] top-0 left-0 opacity-8" style="background: radial-gradient(circle, #b45309, transparent);" aria-hidden="true"></div>
-
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-
-      <div class="text-center mb-16 reveal">
-        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600 mb-4">Customer Stories</p>
-        <h2 id="testimonials-heading" class="font-heading text-4xl lg:text-5xl font-bold text-white">
-          Loved by <em class="not-italic gold-text">Thousands</em>
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
-
-        <blockquote class="glass rounded-3xl p-8 flex flex-col gap-6">
-          <div class="flex gap-1" aria-label="5 out of 5 stars">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="text-obsidian-200 text-base leading-relaxed flex-1">"The bowl set I ordered for our restaurant is breathtaking. Guests ask about it every single night. The finish is flawless — you can feel the hours of work in every curve."</p>
-          <footer class="flex items-center gap-4">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="" role="presentation" class="w-11 h-11 rounded-full object-cover border border-gold-700/30" loading="lazy" width="44" height="44"/>
-            <div>
-              <cite class="font-semibold text-white not-italic text-sm">Sofia Marchetti</cite>
-              <p class="text-obsidian-500 text-xs">Restaurant Owner, Milan</p>
-            </div>
-          </footer>
-        </blockquote>
-
-        <blockquote class="glass rounded-3xl p-8 flex flex-col gap-6 border-gold-700/20">
-          <div class="flex gap-1" aria-label="5 out of 5 stars">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="text-obsidian-200 text-base leading-relaxed flex-1">"I gifted the jewellery set to my mother for her birthday. She cried. The packaging alone is a luxury experience — the product inside is even better. Will be ordering again."</p>
-          <footer class="flex items-center gap-4">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="" role="presentation" class="w-11 h-11 rounded-full object-cover border border-gold-700/30" loading="lazy" width="44" height="44"/>
-            <div>
-              <cite class="font-semibold text-white not-italic text-sm">James Okafor</cite>
-              <p class="text-obsidian-500 text-xs">Creative Director, London</p>
-            </div>
-          </footer>
-        </blockquote>
-
-        <blockquote class="glass rounded-3xl p-8 flex flex-col gap-6 md:col-span-2 lg:col-span-1">
-          <div class="flex gap-1" aria-label="5 out of 5 stars">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="text-obsidian-200 text-base leading-relaxed flex-1">"As an interior designer I'm very particular. These candle holders elevated three separate client projects. The warmth they create is unmatched by anything on the market at any price."</p>
-          <footer class="flex items-center gap-4">
-            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="" role="presentation" class="w-11 h-11 rounded-full object-cover border border-gold-700/30" loading="lazy" width="44" height="44"/>
-            <div>
-              <cite class="font-semibold text-white not-italic text-sm">Amélie Rousseau</cite>
-              <p class="text-obsidian-500 text-xs">Interior Designer, Paris</p>
-            </div>
-          </footer>
-        </blockquote>
-
-      </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Trade Enquiries</a></li>
+      </ul>
     </div>
-  </section>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Shellora. All rights reserved. Registered in the EU.</p>
+    <p>
+      <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp;
+      <a href="#">Terms of Service</a> &nbsp;&middot;&nbsp;
+      <a href="#">Cookie Settings</a>
+    </p>
+  </div>
+</footer>
 
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       CTA BANNER
-  ═══════════════════════════════════════════════════════════════ -->
-  <section class="py-16" aria-labelledby="cta-heading">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-      <div class="relative rounded-[2.5rem] overflow-hidden reveal">
+<script>
+  // ── Cursor ──
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+  document.addEventListener('mouseleave', () => { dot.style.opacity = 0; ring.style.opacity = 0; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity = 1; ring.style.opacity = 1; });
 
-        <!-- Background -->
-        <div class="absolute inset-0" style="background: linear-gradient(135deg, #1c1408 0%, #0c0a09 40%, #1a0e04 100%);"></div>
-        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 50%, #d97706 0%, transparent 50%), radial-gradient(circle at 80% 50%, #92400e 0%, transparent 50%);"></div>
-        <div class="absolute inset-0 border border-gold-800/30 rounded-[2.5rem]"></div>
+  // ── Scroll progress ──
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = p + '%';
+  }, { passive: true });
 
-        <div class="relative z-10 px-10 py-20 lg:px-20 text-center">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-gold-600 mb-6">Limited Availability</p>
-          <h2 id="cta-heading" class="font-heading text-4xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-            Own a Piece of<br/><em class="not-italic gold-text">Natural Luxury</em>
-          </h2>
-          <p class="text-obsidian-300 text-lg max-w-xl mx-auto mb-10">
-            Each collection is produced in limited quantities. Once sold, many designs are retired forever.
-          </p>
+  // ── Sticky nav ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
 
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="#products" class="btn-gold inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full font-semibold text-white text-base cursor-pointer">
-              <span>Shop the Collection</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="mailto:hello@shellora.eu" class="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full font-semibold border border-gold-800 text-gold-400 hover:border-gold-500 hover:text-gold-300 transition-all duration-300 cursor-pointer">
-              <span>Custom Orders</span>
-            </a>
-          </div>
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
 
-          <!-- Urgency -->
-          <p class="mt-8 text-obsidian-500 text-sm">
-            <svg class="inline w-4 h-4 mr-1 text-gold-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-            Free EU shipping on orders over €75 · Handmade to order in 5–10 days
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════════════════════════════ -->
-  <footer class="border-t border-obsidian-800 pt-20 pb-10" role="contentinfo">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-
-        <!-- Brand -->
-        <div class="lg:col-span-2">
-          <a href="/" aria-label="Shellora home" class="flex items-center gap-3 mb-6">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="18" cy="18" r="17" stroke="url(#footerGrad)" stroke-width="1.5"/>
-              <path d="M10 22 Q14 12 18 18 Q22 24 26 14" stroke="url(#footerGrad2)" stroke-width="2" stroke-linecap="round" fill="none"/>
-              <circle cx="18" cy="18" r="3" fill="url(#footerGrad)"/>
-              <defs>
-                <linearGradient id="footerGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#d97706"/><stop offset="1" stop-color="#b45309"/>
-                </linearGradient>
-                <linearGradient id="footerGrad2" x1="10" y1="22" x2="26" y2="14" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/>
-                </linearGradient>
-              </defs>
-            </svg>
-            <span class="font-heading text-xl font-semibold text-white">Shellora</span>
-          </a>
-          <p class="text-obsidian-400 text-sm leading-relaxed max-w-xs mb-8">
-            Handcrafted coconut shell products from the world's finest artisan communities. Nature refined to extraordinary.
-          </p>
-          <!-- Newsletter -->
-          <form class="flex gap-3" action="#" method="post" aria-label="Newsletter signup">
-            <label for="email-footer" class="sr-only">Email address</label>
-            <input
-              id="email-footer"
-              type="email"
-              name="email"
-              placeholder="your@email.com"
-              autocomplete="email"
-              required
-              class="flex-1 glass rounded-full px-5 py-3 text-sm text-white placeholder-obsidian-500 outline-none focus:ring-2 focus:ring-gold-600 bg-transparent"
-            />
-            <button type="submit" class="btn-gold px-5 py-3 rounded-full text-sm font-semibold text-white cursor-pointer flex-shrink-0" aria-label="Subscribe to newsletter">
-              <span>Subscribe</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Nav -->
-        <nav aria-label="Shop navigation">
-          <h3 class="font-semibold text-white text-sm tracking-wider mb-5">Shop</h3>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">All Products</a></li>
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Kitchen & Dining</a></li>
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Home Décor</a></li>
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Jewellery</a></li>
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Gift Sets</a></li>
-          </ul>
-        </nav>
-
-        <!-- Company -->
-        <nav aria-label="Company navigation">
-          <h3 class="font-semibold text-white text-sm tracking-wider mb-5">Company</h3>
-          <ul class="space-y-3">
-            <li><a href="#craft" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Our Story</a></li>
-            <li><a href="#values" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Sustainability</a></li>
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Artisan Partners</a></li>
-            <li><a href="mailto:hello@shellora.eu" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Contact</a></li>
-            <li><a href="#" class="text-obsidian-400 text-sm hover:text-gold-400 transition-colors">Press</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="gold-rule mb-8"></div>
-
-      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-obsidian-600">
-        <p>© 2025 Shellora. All rights reserved. Crafted with care, shipped with love.</p>
-        <div class="flex gap-6">
-          <a href="#" class="hover:text-obsidian-400 transition-colors">Privacy</a>
-          <a href="#" class="hover:text-obsidian-400 transition-colors">Terms</a>
-          <a href="#" class="hover:text-obsidian-400 transition-colors">Cookies</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       JAVASCRIPT
-  ═══════════════════════════════════════════════════════════════ -->
-  <script>
-    // ── Nav scroll effect ────────────────────────────────────
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) navbar.classList.add('nav-scrolled');
-      else navbar.classList.remove('nav-scrolled');
-    }, { passive: true });
-
-    // ── Mobile menu ──────────────────────────────────────────
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('icon-open');
-    const iconClose = document.getElementById('icon-close');
-    let menuOpen = false;
-
-    menuBtn.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      mobileMenu.classList.toggle('hidden', !menuOpen);
-      iconOpen.classList.toggle('hidden', menuOpen);
-      iconClose.classList.toggle('hidden', !menuOpen);
-      menuBtn.setAttribute('aria-expanded', menuOpen.toString());
-    });
-
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        menuOpen = false;
-        mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // ── Scroll reveal ────────────────────────────────────────
-    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-    revealEls.forEach(el => observer.observe(el));
-
-    // ── Counter animation ────────────────────────────────────
-    const counters = document.querySelectorAll('.counter');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseInt(el.dataset.target, 10);
-        let start = 0;
-        const duration = 1800;
-        const startTime = performance.now();
-
-        const tick = (now) => {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const ease = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.floor(ease * target).toLocaleString();
-          if (progress < 1) requestAnimationFrame(tick);
-          else el.textContent = target.toLocaleString();
-        };
-
-        requestAnimationFrame(tick);
-        counterObserver.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(c => counterObserver.observe(c));
-
-    // ── Hero parallax ─────────────────────────────────────────
-    const heroImg = document.getElementById('hero-img');
-    if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        if (scrollY < window.innerHeight) {
-          heroImg.style.transform = `translateY(${scrollY * 0.15}px)`;
-        }
-      }, { passive: true });
+  // ── Animated counters ──
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1800;
+    const start = performance.now();
+    const isBig = target > 999;
+    function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(ease * target);
+      el.textContent = (isBig ? val.toLocaleString('en') : val) + suffix;
+      if (p < 1) requestAnimationFrame(step);
     }
-
-    // ── Marquee duplication ───────────────────────────────────
-    const track = document.querySelector('.marquee-track');
-    const tmpl = document.getElementById('marquee-item');
-    if (track && tmpl) {
-      const frag = tmpl.content.cloneNode(true);
-      const frag2 = tmpl.content.cloneNode(true);
-      track.appendChild(frag);
-      track.appendChild(frag2);
-    }
-
-    // ── Smooth scroll for anchor links ────────────────────────
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const id = a.getAttribute('href').slice(1);
-        const target = document.getElementById(id);
-        if (target) {
-          e.preventDefault();
-          const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-        }
-      });
+    requestAnimationFrame(step);
+  }
+  const statIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-count]').forEach(animateCounter);
+        statIO.unobserve(e.target);
+      }
     });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stats-grid').forEach(el => statIO.observe(el));
 
-    // ── Subtle cursor glow (desktop only) ─────────────────────
-    if (window.matchMedia('(pointer: fine)').matches &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const glow = document.createElement('div');
-      glow.style.cssText = 'position:fixed;pointer-events:none;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,6,0.06),transparent 70%);transform:translate(-50%,-50%);z-index:9998;transition:opacity 0.3s;';
-      document.body.appendChild(glow);
-      let mouseX = 0, mouseY = 0;
-      document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-      const animateGlow = () => {
-        glow.style.left = mouseX + 'px';
-        glow.style.top = mouseY + 'px';
-        requestAnimationFrame(animateGlow);
-      };
-      requestAnimationFrame(animateGlow);
-    }
-  </script>
+  // ── Newsletter ──
+  function handleSignup(e) {
+    e.preventDefault();
+    const msg = document.getElementById('signup-msg');
+    msg.textContent = 'You\'re on the list. Welcome to the circle.';
+    msg.style.opacity = 1;
+    e.target.reset();
+    setTimeout(() => { msg.style.opacity = 0; }, 5000);
+  }
 
+  // ── Parallax hero SVG subtle float ──
+  window.addEventListener('scroll', () => {
+    const orbs = document.querySelectorAll('.hero-orb');
+    const y = window.scrollY;
+    orbs.forEach((o, i) => {
+      o.style.transform = `translateY(${y * (0.08 + i * 0.04)}px)`;
+    });
+  }, { passive: true });
+</script>
 </body>
 </html>
